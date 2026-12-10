@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Suplementos do Office · Gino Terentim</title>
+<style>
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:Poppins;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+:root{--paper:#F6F2EC;--card:#FFFDF9;--ink:#2A211C;--body:#4A3F37;--muted:#8A7D72;--rule:#E3DAD0;--orange:#E5662C;--dark:#1B1512;--gold:#C9A24D;--creme:#FBEEE5;--pet:#2F6B6F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:15px;line-height:1.55}
+header{background:var(--dark);color:var(--creme);padding:34px 24px 40px}
+.wrap{max-width:900px;margin:0 auto}
+.marca{display:flex;align-items:center;gap:14px}
+.marca img{height:42px}
+.marca b{display:block;font-size:12px;letter-spacing:.18em}
+.marca span{display:block;font-size:9.5px;letter-spacing:.32em;color:var(--gold)}
+h1{font-size:34px;line-height:1.15;margin:28px 0 8px}
+h1 em{font-style:normal;color:var(--orange)}
+header p{color:#E8DCCD;max-width:640px;margin:0}
+main{padding:30px 24px 60px}
+.sob{font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--orange);text-transform:uppercase;margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+.sob::after{content:"";flex:1;height:1px;background:var(--rule)}
+.sup{background:var(--card);border:1px solid var(--rule);border-left:5px solid var(--pet);border-radius:12px;padding:18px 20px;display:grid;grid-template-columns:52px 1fr;gap:16px;margin-bottom:12px}
+.sup .ic{width:52px;height:52px;border-radius:50%;background:var(--pet);display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.sup h3{margin:0 0 4px;font-size:18px}
+.sup p{margin:0 0 6px;color:var(--body)}
+.sup small{color:var(--muted)}
+.sup a{color:var(--pet)}
+.pass{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.pass h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:10px}
+.pass h3 .tag{font-size:10.5px;letter-spacing:.12em;background:#E2EEDC;color:#3E6B33;border-radius:20px;padding:2px 10px}
+.pass ol{margin:8px 0 0;padding-left:20px;color:var(--body)}
+.pass li{margin:0 0 8px}
+.cmd{display:flex;gap:8px;align-items:stretch;margin:8px 0 4px}
+.cmd code{flex:1;background:var(--dark);color:#F3D2B6;border-radius:8px;padding:11px 14px;font:13px ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+button,.btn{font-family:inherit;font-size:13.5px;font-weight:700;border-radius:8px;border:0;background:var(--orange);color:#fff;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.claro{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.nota{font-size:13px;color:var(--muted);margin:10px 0 0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="marca"><img src="logo-gt-mark.png" alt=""><div><b>GINO TERENTIM</b><span>RETHINKING LEARNING</span></div></div>
+  <h1>Suplementos do Office, <em>instalados em um passo.</em></h1>
+  <p>Os suplementos carregam o próprio conteúdo pela internet: depois de instalados, recebem as atualizações sozinhos. Para acrescentar um suplemento novo do catálogo, basta repetir a instalação.</p>
+</div></header>
+<main><div class="wrap">
+  <div class="sob">Catálogo</div>
+  <div id="catalogo"></div>
+
+  <div class="sob">Instalar no Mac</div>
+  <div class="pass">
+    <h3>Pelo Terminal <span class="tag">RECOMENDADO</span></h3>
+    <ol>
+      <li>Abra o PowerPoint uma vez e feche, se ainda não abriu neste computador.</li>
+      <li>Abra o Terminal (Aplicativos &gt; Utilitários &gt; Terminal), cole a linha abaixo e tecle Enter.
+        <div class="cmd"><code id="cmdMac">curl -fsSL https://ginoterentimjr.github.io/suplementos/instalar-mac.sh | bash</code><button data-copia="cmdMac">Copiar</button></div></li>
+      <li>Abra o PowerPoint: os suplementos aparecem em Inserir &gt; Suplementos &gt; Meus Suplementos.</li>
+    </ol>
+  </div>
+  <div class="pass">
+    <h3>Com dois cliques</h3>
+    <ol>
+      <li>Baixe o instalador e abra o arquivo baixado: ele se descompacta em "Instalar suplementos".</li>
+      <li>Na primeira vez, clique com o botão secundário no instalador e escolha Abrir; o macOS pede essa confirmação para arquivos baixados da internet.</li>
+    </ol>
+    <p style="margin:10px 0 0"><a class="btn" href="instalar-suplementos-mac.zip" download>Baixar o instalador para Mac</a></p>
+  </div>
+
+  <div class="sob">Instalar no Windows</div>
+  <div class="pass">
+    <h3>Pelo PowerShell</h3>
+    <ol>
+      <li>No menu Iniciar, procure PowerShell, clique com o botão secundário e escolha "Executar como administrador".</li>
+      <li>Cole a linha abaixo e tecle Enter.
+        <div class="cmd"><code id="cmdWin">irm https://ginoterentimjr.github.io/suplementos/instalar-windows.ps1 | iex</code><button data-copia="cmdWin">Copiar</button></div></li>
+      <li>Abra o PowerPoint: Inserir &gt; Suplementos &gt; Meus Suplementos &gt; Pasta compartilhada.</li>
+    </ol>
+    <p class="nota">No Windows, o Office só aceita suplementos próprios a partir de uma pasta compartilhada marcada como catálogo confiável; o instalador cria a pasta, compartilha só com você e registra o catálogo.</p>
+  </div>
+
+  <div class="sob">Office na web</div>
+  <div class="pass">
+    <h3>PowerPoint no navegador</h3>
+    <ol>
+      <li>Baixe o manifesto do suplemento no catálogo acima.</li>
+      <li>No PowerPoint na web: Inserir &gt; Suplementos &gt; Carregar Meu Suplemento, e escolha o arquivo baixado.</li>
+    </ol>
+  </div>
+</div></main>
+<footer>Gino Terentim · Rethinking Learning</footer>
+<script>
+fetch("catalogo.json?" + Date.now()).then(r => r.json()).then(cat => {
+  const app = {powerpoint: "PowerPoint", word: "Word", excel: "Excel"};
+  document.getElementById("catalogo").innerHTML = cat.map(c => `<div class="sup"><div class="ic">${c.nome[0]}</div><div><h3>${c.nome}</h3><p>${c.descricao}</p>
+    <small>${app[c.app] || c.app} · versão ${c.versao} · <a href="${c.manifesto}" download>manifesto</a>${c.pagina ? ` · <a href="${c.pagina}" target="_blank">página do ${c.nome}</a>` : ""}</small></div></div>`).join("");
+});
+document.querySelectorAll("[data-copia]").forEach(b => b.onclick = () => {
+  navigator.clipboard.writeText(document.getElementById(b.dataset.copia).textContent).then(() => { b.textContent = "Copiado"; setTimeout(() => b.textContent = "Copiar", 1600); });
+});
+</script>
+</body>
+</html>

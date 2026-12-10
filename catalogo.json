@@ -1,0 +1,11 @@
+[
+  {
+    "id": "pulso",
+    "nome": "Pulso",
+    "descricao": "Interação ao vivo com a plateia dentro do PowerPoint: painel com as respostas, QR code que sobe para o canto no avanço do slide e envio automático do relatório ao fim da dinâmica.",
+    "app": "powerpoint",
+    "manifesto": "manifestos/pulso.xml",
+    "versao": "1.0.0.0",
+    "pagina": "https://ginoterentimjr.github.io/pulso/admin/"
+  }
+]
